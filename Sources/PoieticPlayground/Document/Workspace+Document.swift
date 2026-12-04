@@ -26,4 +26,21 @@ extension Workspace {
         let document = Document(design: design, url: url, notation: notation)
         self.replaceDocument(document)
     }
+
+    /// Reload the current document from its file.
+    ///
+    /// Used by the chat file handoff protocol after the agent modifies the
+    /// design file. Chat state and panel visibility are preserved because the
+    /// chat panel is not document-bound.
+    func reloadCurrentDocument() {
+        guard let url = currentDocument?.designURL else { return }
+        do {
+            try openDesign(url: url)
+        }
+        catch {
+            environment.report(title: "Reload Failed",
+                               message: "Unable to reload design '\(url.path)': \(error)",
+                               style: .error)
+        }
+    }
 }

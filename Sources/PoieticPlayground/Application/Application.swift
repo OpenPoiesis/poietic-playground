@@ -83,6 +83,9 @@ class Application: @MainActor TraitEnvironment {
     // ## The Document – Design and World
     var workspace: Workspace?
     var notation: Notation
+
+    /// Pi agent process owner, wired to the workspace chat panel on startup.
+    let agentController = PiAgentController()
     
     var currentDocument: Document? { workspace?.currentDocument }
     

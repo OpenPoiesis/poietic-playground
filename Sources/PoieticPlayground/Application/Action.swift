@@ -37,6 +37,7 @@ enum Action: Hashable {
     case toggleIssuesPanel
     case toggleDataTablePanel
     case toggleGraphicalFunctionPanel
+    case toggleChatPanel
     case toggleToolBar
     case toggleDebugDesignPanel
     case resetZoom
@@ -86,6 +87,7 @@ enum Action: Hashable {
 
         case .toggleDataTablePanel: "toggle_data_table_panel"
         case .toggleGraphicalFunctionPanel: "toggle_graphical_function_panel"
+        case .toggleChatPanel: "toggle_chat_panel"
         case .toggleToolBar: "toggle_toolbar"
         case .toggleDebugDesignPanel: "toggle_debug_design_panel"
 

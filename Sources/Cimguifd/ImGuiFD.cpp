@@ -1383,6 +1383,9 @@ namespace ImGuiFD {
 				);
 				ImGui::TextUnformatted(msg);
 				ImGui::SetCursorPos(crsr);
+				// Submit an item so the window does not end with a bare
+				// SetCursorPos(): newer ImGui asserts on that and aborts.
+				ImGui::Dummy(ImVec2(0, 0));
 			}
 
 			const ImVec2 totalCursorStart = ImGui::GetCursorPos();

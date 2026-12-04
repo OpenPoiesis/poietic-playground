@@ -55,6 +55,7 @@ extension Workspace {
         case .toggleIssuesPanel:            issuesPanel.isVisible.toggle()
         case .toggleDataTablePanel:         dataTablePanel.isVisible.toggle()
         case .toggleGraphicalFunctionPanel: graphicFunctionPanel.isVisible.toggle()
+        case .toggleChatPanel:              chatPanel.isVisible.toggle()
         case .toggleToolBar:                toolbar.isVisible.toggle()
         case .toggleDebugDesignPanel:       debugDesignPanel.isVisible.toggle()
         case .resetZoom:                    canvas.resetZoom()

@@ -76,6 +76,7 @@ let GlobalShortcuts: [ActionShortcut] = [
     // View
     ActionShortcut(.toggleInspector, key: ImGuiMod_Ctrl | ImGuiKey_I),
     ActionShortcut(.toggleIssuesPanel, key: ImGuiMod_Ctrl | ImGuiKey_5),
+    ActionShortcut(.toggleChatPanel, key: ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_C),
     ActionShortcut(.resetZoom, key: ImGuiMod_Ctrl | ImGuiKey_0),
 
     // Tools

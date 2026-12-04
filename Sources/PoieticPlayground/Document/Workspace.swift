@@ -69,6 +69,7 @@ class Workspace {
     let inspector: InspectorPanel
     let debugDesignPanel: DebugDesignPanel
     let metamodelPanel: MetamodelPanel
+    let chatPanel: ChatPanel
     
     init(environment: ApplicationEnvironment, notation: Notation) {
         self.environment = environment
@@ -105,6 +106,10 @@ class Workspace {
         self.metamodelPanel = MetamodelPanel()
         bound.append(self.metamodelPanel)
         panels.append(self.metamodelPanel)
+        // The chat panel is intentionally not WorkspaceBound: the conversation
+        // must survive document reloads triggered by the file handoff protocol.
+        self.chatPanel = ChatPanel()
+        panels.append(self.chatPanel)
 
         self.player = ResultPlayer()
         self.controlBar.bind(player, traitEnvironment: environment)
