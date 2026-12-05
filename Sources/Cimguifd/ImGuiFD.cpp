@@ -1552,7 +1552,13 @@ namespace ImGuiFD {
 					}
 				}
 			}
-			
+
+			// The list clipper ends with a SetCursorPosY() seek one item
+			// spacing past the last row. Submit an item so the child window
+			// does not end on a bare SetCursorPos(), which newer ImGui
+			// asserts on and aborts the application.
+			ImGui::Dummy(ImVec2(0, 0));
+
 			ImGui::PopStyleVar();
 		}
 		ImGui::EndChild();
