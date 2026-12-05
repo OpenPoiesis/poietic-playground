@@ -90,3 +90,36 @@ The agent can only edit designs inside the workspace root (default
 Every RPC event and the child's stderr are logged to
 `~/Library/Application Support/PoieticPlayground/agent/logs/` as JSONL, one
 file per app session. Sessions are stored next to it under `agent/sessions/`.
+
+## Testing
+
+Prerequisites: Pi authenticated (`pi auth`), the Poietic MCP server built
+(`poietic-mcp/dist/index.js`), and the `poietic` CLI in place. The agent can
+only edit designs inside the workspace root.
+
+Full loop (add, validate, simulate, reload):
+
+1. Launch the app and open a design from inside the workspace root, e.g.
+   `~/Documents/poietic-designs/test-capital.poietic`.
+2. Open the chat (`Cmd+Shift+C`) and confirm it says `Pi: connected`.
+3. Send: *"Add a Stock called inventory with initial value 100, validate,
+   and simulate for 10 years."*
+4. Expect streaming assistant text, tool rows ending in `[ok]`, the
+   status line `Design reloaded from file`, and the new stock on the
+   canvas. Verify with `poietic list --design <path> names`.
+
+Smaller checks:
+
+- **Human edits win**: make a manual edit, send another chat prompt, then
+  edit manually while the agent is running. The app must report a conflict
+  and never overwrite either side silently.
+- **Stop and restart**: send `Stop` mid-turn; the turn aborts. `New Chat`
+  starts a fresh Pi session without restarting the process.
+- **Clean shutdown**: quit the app and confirm no `pi --mode rpc` process
+  remains (`pgrep -f "pi --mode rpc"` returns nothing).
+- **Workspace boundary**: with the app-bundle template design open, sending
+  a prompt must warn that the design is outside the workspace instead of
+  sending.
+- **File dialog safety**: `Cmd+O` over an empty directory and over a
+  directory with a single file must not crash (regression guard for the
+  vendored ImGuiFD fixes).
