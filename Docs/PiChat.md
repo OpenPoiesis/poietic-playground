@@ -15,6 +15,78 @@ ChatPanel (ImGui)
                  └─ poietic-mcp  (edits .poietic files in the workspace)
 ```
 
+## Prerequisites
+
+The chat runs Pi and the MCP server as child processes, so the machine
+needs the whole toolchain installed. Versions listed are the ones the
+feature was developed and tested against.
+
+**1. Node.js** (v26 tested, e.g. `brew install node`)
+
+Runs both the Pi CLI and the Poietic MCP server. Default path:
+`/opt/homebrew/bin/node`, configurable in Settings.
+
+**2. Pi CLI** (0.84.4 tested)
+
+```bash
+npm install -g @earendil-works/pi-coding-agent
+```
+
+Installs `/opt/homebrew/bin/pi`. Verify with `pi --version`. Default path
+configurable in Settings.
+
+**3. Model access and API keys**
+
+Pi needs a working provider connection before the chat is useful. The
+Playground launches Pi with a minimal environment (`HOME`, `PATH`, `LANG`
+only), so API keys exported in your shell rc files will **not** reach the
+agent. Credentials must live in Pi's own store:
+
+```bash
+pi            # start once, log in to your provider (writes ~/.pi/agent/auth.json)
+pi auth check --provider openrouter    # should print: ready
+```
+
+The Playground uses whatever provider/model your `~/.pi/agent/settings.json`
+sets as defaults (e.g. `defaultProvider: openrouter`,
+`defaultModel: ...`), or a per-app override from Settings > Chat Agent.
+`pi --list-models` shows what is available.
+
+**4. pi-mcp-adapter** (2.27.0 tested)
+
+The Pi package that bridges MCP servers into Pi. Install as a Pi package
+(`pi install npm:pi-mcp-adapter`), which places it in `~/.pi/agent/npm` and
+adds it to the packages list in `~/.pi/agent/settings.json`. Without it,
+the `--mcp-config` flag passed by the app does nothing and the chat has no
+Poietic tools.
+
+**5. Poietic MCP server** (built from source)
+
+```bash
+git clone https://github.com/OpenPoiesis/poietic-mcp ~/Documents/github/poietic-mcp
+cd ~/Documents/github/poietic-mcp && npm install && npm run build
+```
+
+Must produce `dist/index.js`. Default path configurable in Settings. The
+server shells out to the `poietic` CLI, which is why it also needs:
+
+**6. Poietic CLI** (0.9 tested)
+
+Build the `poietic-tool` package with Swift and install the binary, e.g.
+`swift build -c release` and copy `.build/release/poietic` to
+`~/.swiftpm/bin/poietic` (the default path, configurable in Settings).
+Verify with `poietic --version`.
+
+**7. Workspace root** (default `~/Documents/poietic-designs`)
+
+Created automatically on agent startup. Every design the agent may edit
+must live (or be saved) here; the chat warns if the open design is outside
+it.
+
+All executable paths and the workspace root live in Settings > Chat Agent
+(Pi) and persist to `~/Library/Application Support/PoieticPlayground/agent/
+settings.json`; they take effect after "Restart Agent".
+
 ## Starting the Pi session
 
 The session starts automatically when the app launches:
@@ -93,8 +165,7 @@ file per app session. Sessions are stored next to it under `agent/sessions/`.
 
 ## Testing
 
-Prerequisites: Pi authenticated (`pi auth`), the Poietic MCP server built
-(`poietic-mcp/dist/index.js`), and the `poietic` CLI in place. The agent can
+Prerequisites: see the Prerequisites section above. The agent can
 only edit designs inside the workspace root.
 
 Full loop (add, validate, simulate, reload):
