@@ -82,6 +82,23 @@ struct PiStateData: Codable {
     var sessionId: String?
 }
 
+/// The `message` field is a string in notify and extension UI events, but a
+/// full message object in `message_start`, `message_end` and `turn_end`.
+/// Decode either; only string values are kept.
+struct PiEventMessage: Codable {
+    var text: String?
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        text = try? container.decode(String.self)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(text)
+    }
+}
+
 /// Incoming RPC event or response. Only fields we consume are declared;
 /// unknown fields are ignored by the synthesized decoder.
 struct PiEvent: Codable {
@@ -104,7 +121,7 @@ struct PiEvent: Codable {
     // extension_ui_request
     var method: String?
     var title: String?
-    var message: String?
+    var message: PiEventMessage?
     var options: [String]?
     var placeholder: String?
     var prefill: String?

@@ -199,7 +199,7 @@ class ChatPanel: Panel {
             uiInputBuffer = InputTextBuffer(event.prefill ?? "")
             shouldScrollToBottom = true
         case "notify":
-            let text = event.message ?? ""
+            let text = event.message?.text ?? ""
             switch event.notifyType {
             case "warning":
                 entries.append(.status("Warning: \(text)"))
@@ -295,6 +295,22 @@ class ChatPanel: Panel {
                 title: "Chat",
                 message: "Save the design to a file before asking the agent to edit it.",
                 style: .warning)
+            return
+        }
+
+        // The agent resolves design paths inside the workspace root only.
+        // Designs opened from elsewhere (e.g. the app bundle template) must
+        // be saved into the workspace first.
+        let workspaceRootURL = URL(fileURLWithPath: (agent.settings.workspaceRoot as NSString).expandingTildeInPath)
+            .standardizedFileURL
+        let designFileURL = Document.normalizePathExtension(designURL).standardizedFileURL
+        if !designFileURL.path.hasPrefix(workspaceRootURL.path) {
+            workspace.environment.report(
+                title: "Chat",
+                message: "The design is outside the agent workspace (\(workspaceRootURL.path)). Save it into the workspace (Design > Save As...) and chat again.",
+                style: .warning)
+            entries.append(.status("Design is outside the agent workspace; not sent"))
+            shouldScrollToBottom = true
             return
         }
 
@@ -420,7 +436,7 @@ class ChatPanel: Panel {
 
         switch request.method {
         case "confirm":
-            if let message = request.message {
+            if let message = request.message?.text {
                 ImGui.TextWrappedUnformatted(message)
             }
             if ImGui.Button("Yes##ui-confirm", ImVec2(0, 0)) {
@@ -444,7 +460,7 @@ class ChatPanel: Panel {
             }
 
         case "input", "editor":
-            if let message = request.message {
+            if let message = request.message?.text {
                 ImGui.TextWrappedUnformatted(message)
             }
             if request.method == "editor" {
