@@ -41,6 +41,13 @@ The application needs its fonts fetched once before the first build:
 
 Once the resources are fetched, `swift build` is enough.
 
+## Chat Agent
+
+The Playground embeds a [Pi](https://github.com/earendil-works/pi-mono)
+chatbot that can edit, validate and simulate designs through the Poietic MCP
+server. Open it with `View > Show Chat` or `Cmd+Shift+C`. See
+[Docs/PiChat.md](Docs/PiChat.md) for setup and configuration.
+
 ## See Also
 
 - [Poietic Core](https://github.com/OpenPoiesis/poietic-core) – Model and design representation library

@@ -34,9 +34,16 @@ extension Application {
         }
         
         self.workspace = workspace
-        
+
+        // Wire the Pi agent chat
+        workspace.chatPanel.bindChat(workspace: workspace, agent: agentController)
+        agentController.start()
+
         setInterfaceAppearance(interfaceStyle.appearance)
         mainLoop()
+
+        // Ensure the child Pi process does not outlive the app.
+        agentController.shutdown()
     }
 
     func mainLoop() {

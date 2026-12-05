@@ -1367,6 +1367,11 @@ namespace ImGuiFD {
 		size_t numOfLines = numOfItems / itemsPerLine;
 		if (numOfItems % itemsPerLineRaw != 0 && numOfLines > 0)
 			numOfLines++;
+		// A directory with fewer items than one row computed zero lines,
+		// leaving the child window to end after a bare SetCursorPos(),
+		// which newer ImGui asserts on and aborts the app.
+		if (numOfItems > 0 && numOfLines == 0)
+			numOfLines = 1;
 
 		if (ImGui::BeginChild("IconTable", { 0,height }, true)) {
 			ImGui::SetCursorPos(ImGui::GetCursorPos() + padding);
@@ -1383,6 +1388,9 @@ namespace ImGuiFD {
 				);
 				ImGui::TextUnformatted(msg);
 				ImGui::SetCursorPos(crsr);
+				// Submit an item so the window does not end with a bare
+				// SetCursorPos(): newer ImGui asserts on that and aborts.
+				ImGui::Dummy(ImVec2(0, 0));
 			}
 
 			const ImVec2 totalCursorStart = ImGui::GetCursorPos();
@@ -1544,7 +1552,13 @@ namespace ImGuiFD {
 					}
 				}
 			}
-			
+
+			// The list clipper ends with a SetCursorPosY() seek one item
+			// spacing past the last row. Submit an item so the child window
+			// does not end on a bare SetCursorPos(), which newer ImGui
+			// asserts on and aborts the application.
+			ImGui::Dummy(ImVec2(0, 0));
+
 			ImGui::PopStyleVar();
 		}
 		ImGui::EndChild();

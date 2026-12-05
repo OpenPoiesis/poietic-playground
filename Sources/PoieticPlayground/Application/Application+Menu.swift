@@ -132,6 +132,10 @@ extension Application {
                 if ImGui.MenuItem("Show Graphical Function Panel", nil, &gfPanelVisible) {
                     handleAction(.toggleGraphicalFunctionPanel)
                 }
+                var chatPanelVisible = workspace?.chatPanel.isVisible ?? false
+                if ImGui.MenuItem("Show Chat", "Cmd+Shift+C", &chatPanelVisible) {
+                    handleAction(.toggleChatPanel)
+                }
                 var toolBarVisible = workspace?.toolbar.isVisible ?? false
                 ImGui.Separator()
                 if ImGui.MenuItem("Show Toolbar", nil, &toolBarVisible) {
