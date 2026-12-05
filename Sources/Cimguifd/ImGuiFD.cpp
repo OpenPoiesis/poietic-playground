@@ -1367,6 +1367,11 @@ namespace ImGuiFD {
 		size_t numOfLines = numOfItems / itemsPerLine;
 		if (numOfItems % itemsPerLineRaw != 0 && numOfLines > 0)
 			numOfLines++;
+		// A directory with fewer items than one row computed zero lines,
+		// leaving the child window to end after a bare SetCursorPos(),
+		// which newer ImGui asserts on and aborts the app.
+		if (numOfItems > 0 && numOfLines == 0)
+			numOfLines = 1;
 
 		if (ImGui::BeginChild("IconTable", { 0,height }, true)) {
 			ImGui::SetCursorPos(ImGui::GetCursorPos() + padding);
