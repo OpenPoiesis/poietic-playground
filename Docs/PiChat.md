@@ -72,10 +72,20 @@ server shells out to the `poietic` CLI, which is why it also needs:
 
 **6. Poietic CLI** (0.9 tested)
 
-Build the `poietic-tool` package with Swift and install the binary, e.g.
-`swift build -c release` and copy `.build/release/poietic` to
-`~/.swiftpm/bin/poietic` (the default path, configurable in Settings).
-Verify with `poietic --version`.
+Easiest: download a prebuilt universal binary from the
+[poietic-tool releases](https://github.com/OpenPoiesis/poietic-tool/releases)
+(release automation builds one per tag) and put it on disk, e.g. as
+`~/.swiftpm/bin/poietic`.
+
+Or build from source:
+
+```bash
+git clone https://github.com/OpenPoiesis/poietic-tool ~/Documents/github/poietic-tool
+cd ~/Documents/github/poietic-tool && swift build -c release
+cp .build/release/poietic ~/.swiftpm/bin/poietic
+```
+
+Verify with `poietic --version`. Default path configurable in Settings.
 
 **7. Workspace root** (default `~/Documents/poietic-designs`)
 
