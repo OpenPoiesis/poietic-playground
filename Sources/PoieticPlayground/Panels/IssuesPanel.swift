@@ -17,7 +17,7 @@ class IssuesPanel: Panel, WorkspaceBound {
 //    var expandedObjects: Set<ObjectID> = []
 
     // TODO: Keep just objectID and get the name from the world
-    weak var selectedObject: ObjectSnapshot? = nil
+    weak var selectedObject: ObjectVersion? = nil
     var selectedIssueIndex: Int? = nil
 
     func bind(workspace: any WorkspaceServices, document: Document) {
@@ -96,7 +96,7 @@ class IssuesPanel: Panel, WorkspaceBound {
         
     }
     
-    func drawObjectNode(_ object: ObjectSnapshot, issues: [Issue]) {
+    func drawObjectNode(_ object: ObjectVersion, issues: [Issue]) {
         let name = object.name ?? "(unnamed object)"
         let type = object.type.label
         let idString = object.objectID.stringValue
@@ -135,7 +135,7 @@ class IssuesPanel: Panel, WorkspaceBound {
 
         }
     }
-    func drawHints(issue: Issue, for object: ObjectSnapshot) {
+    func drawHints(issue: Issue, for object: ObjectVersion) {
         if ImGui.CollapsingHeader("Hints", ImGuiTreeNodeFlags(ImGuiTreeNodeFlags_None.rawValue)) {
             
             let name = object.name ?? "unnamed object"

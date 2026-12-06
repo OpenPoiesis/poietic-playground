@@ -236,7 +236,7 @@ class SelectionInteraction: ToolInteraction {
         cleanUp()
     }
 
-    func moveObject(_ object: TransientObject, by designDelta: Vector2D) {
+    func moveObject(_ object: ObjectDraft, by designDelta: Vector2D) {
         if object.type.hasTrait(DiagramDomain.Traits.DiagramBlock) {
             object.position = (object.position ?? .zero) + designDelta
         }

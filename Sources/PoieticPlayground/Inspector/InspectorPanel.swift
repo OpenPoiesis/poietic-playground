@@ -35,7 +35,7 @@ class SelectionOverview {
         self.distinctValues = [:]
     }
 
-    func update(_ selection: Selection, plane: DesignPlane) {
+    func update(_ selection: Selection, plane: CompositeVersion) {
         self.containedCount = plane.contained(selection).count
         self.distinctTypes = plane.distinctTypes(selection)
         self.sharedTraits = plane.sharedTraits(selection)
@@ -43,7 +43,7 @@ class SelectionOverview {
         self.distinctValues = [:]
     }
     
-    func updateAttribute(_ attribute: String, selection: Selection, plane: DesignPlane) {
+    func updateAttribute(_ attribute: String, selection: Selection, plane: CompositeVersion) {
         let values = plane.distinctAttribute(attribute, ids: selection)
         self.distinctValues[attribute] = Array(values)
     }

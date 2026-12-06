@@ -102,7 +102,7 @@ class DebugDesignPanel: Panel, WorkspaceBound {
 
     // MARK: - Detail
 
-    private func drawObjectDetail(_ object: ObjectSnapshot) {
+    private func drawObjectDetail(_ object: ObjectVersion) {
         ImGui.TextUnformatted("Object ID:")
         ImGui.SameLine()
         ImGui.TextUnformatted(object.objectID.stringValue)
@@ -139,7 +139,7 @@ class DebugDesignPanel: Panel, WorkspaceBound {
 
     // MARK: - Attributes table
 
-    private func drawAttributesTable(_ object: ObjectSnapshot) {
+    private func drawAttributesTable(_ object: ObjectVersion) {
         let attrs = object.type.attributes
         guard ImGui.BeginTable("##attrs", 2,
             ImGuiTableFlags(ImGuiTableFlags_Borders.rawValue |
@@ -191,7 +191,7 @@ class DebugDesignPanel: Panel, WorkspaceBound {
         }
     }
 
-    private func makeLabel(for objectID: ObjectID, in plane: DesignPlane) -> String {
+    private func makeLabel(for objectID: ObjectID, in plane: CompositeVersion) -> String {
         guard let object = plane[objectID] else {
             return "\(objectID) (not found)"
         }

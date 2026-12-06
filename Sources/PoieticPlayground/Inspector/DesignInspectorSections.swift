@@ -84,7 +84,7 @@ class DesignInfoInspectorSection: DesignInspectorSection {
     func textAttributeChanged(_ document: Document, attribute: String, value: String) {
         print("Design attribute changed: \(attribute) = '\(value)'")
         let trans = document.createOrReuseTransaction()
-        let mutable: TransientObject
+        let mutable: ObjectDraft
         
         if let infoObjectID, let object = trans[infoObjectID] {
             if let currentValue: String = object[attribute], currentValue == value {
@@ -183,7 +183,7 @@ class SimulationInspectorSection: DesignInspectorSection {
     
     func changeAttribute(_ document: Document, attribute: String, value: Double) {
         let trans = document.createOrReuseTransaction()
-        let mutable: TransientObject
+        let mutable: ObjectDraft
         
         if let infoObjectID, let object = trans[infoObjectID] {
             if let currentValue: Double = object[attribute], currentValue == value {
@@ -202,7 +202,7 @@ class SimulationInspectorSection: DesignInspectorSection {
     
     func changeAttribute(_ document: Document, attribute: String, value: Int) {
         let trans = document.createOrReuseTransaction()
-        let mutable: TransientObject
+        let mutable: ObjectDraft
         
         if let infoObjectID, let object = trans[infoObjectID] {
             if let currentValue: Int = object[attribute], currentValue == value {
