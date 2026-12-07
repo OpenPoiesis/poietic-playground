@@ -188,8 +188,8 @@ class Document {
         if self.selection.isEmpty {
             self.selectionOverview.clear()
         }
-        if let plane = world.plane {
-            self.selectionOverview.update(selection, plane: plane)
+        if let composite = world.version {
+            self.selectionOverview.update(selection, composite: composite)
         }
         else {
             self.selectionOverview.clear()

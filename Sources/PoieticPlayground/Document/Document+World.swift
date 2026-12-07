@@ -118,7 +118,7 @@ extension Document {
     /// 4. If required, run interactive preview schedule
     ///
     func update(_ timeDelta: Double) throws (InternalSystemError) {
-        if needsWorldPlaneUpdate || design.currentPlane !== world.plane {
+        if needsWorldPlaneUpdate || design.currentVersion !== world.version {
             try changeWorldPlaneAndSimulate()
         }
         else if needsDiagramObjectsUpdate {
@@ -137,11 +137,11 @@ extension Document {
     }
 
     func changeWorldPlaneAndSimulate() throws (InternalSystemError) {
-        if let plane = design.currentPlane {
-            world.setPlane(plane)
+        if let version = design.currentVersion {
+            world.setVersion(version)
         }
         else {
-            world.removePlane()
+            world.removeVersion()
         }
         try world.run(schedule: PlaneChangeSchedule.self)
         createOrUpdateMainDiagram()

@@ -86,11 +86,11 @@ extension Workspace {
 
     func selectAll() {
         guard let document = currentDocument,
-              let plane = document.world.plane
+              let composite = document.world.version
         else { return }
 
-        let allIDs: [ObjectID] = plane.filter(trait: DiagramDomain.Traits.DiagramBlock).map {$0.objectID}
-                                 + plane.filter(trait: DiagramDomain.Traits.DiagramConnector).map {$0.objectID}
+        let allIDs: [ObjectID] = composite.filter(trait: DiagramDomain.Traits.DiagramBlock).map {$0.objectID}
+                                 + composite.filter(trait: DiagramDomain.Traits.DiagramConnector).map {$0.objectID}
         document.changeSelection(.replaceAll(allIDs))
     }
     

@@ -32,7 +32,7 @@ class IssuesPanel: Panel, WorkspaceBound {
     
     func setSelectedObject(_ objectID: ObjectID? = nil) {
         if let objectID, let document {
-            self.selectedObject = document.design.currentPlane?[objectID]
+            self.selectedObject = document.design.currentVersion?[objectID]
         }
         else {
             self.selectedObject = nil
@@ -88,7 +88,7 @@ class IssuesPanel: Panel, WorkspaceBound {
         ImGui.End()
     }
     func drawIssues(_ issues: [ObjectID: [Issue]]) {
-        guard let plane = document?.world.plane else { return }
+        guard let plane = document?.world.version else { return }
         for (objectID, objectIssues) in issues {
             guard let object = plane[objectID] else { continue }
             drawObjectNode(object, issues: objectIssues)

@@ -47,7 +47,7 @@ class DebugDesignPanel: Panel, WorkspaceBound {
     }
 
     func draw() {
-        guard let document, let plane = document.world.plane else {
+        guard let document, let composite = document.world.version else {
             ImGui.Begin("Design Debug")
             ImGui.TextUnformatted("No design loaded.")
             ImGui.End()
@@ -68,7 +68,7 @@ class DebugDesignPanel: Panel, WorkspaceBound {
         } else {
             if ImGui.BeginListBox("##lb", ImVec2(-1, -1)) {
                 for (index, objectID) in objectIDs.enumerated() {
-                    let label = makeLabel(for: objectID, in: plane)
+                    let label = makeLabel(for: objectID, in: composite)
                     let isSelected = (index == selectedIndex)
                     if ImGui.Selectable(label, isSelected, 0, ImVec2()) {
                         selectedIndex = index
@@ -87,10 +87,10 @@ class DebugDesignPanel: Panel, WorkspaceBound {
 
         if let selectedIndex, selectedIndex < objectIDs.count {
             let objectID = objectIDs[selectedIndex]
-            if let object = plane[objectID] {
+            if let object = composite[objectID] {
                 drawObjectDetail(object)
             } else {
-                ImGui.TextUnformatted("Object \(objectID) not found in current plane.")
+                ImGui.TextUnformatted("Object \(objectID) not found in current composite.")
             }
         } else {
             ImGui.TextUnformatted("Select an object for details.")
@@ -109,7 +109,7 @@ class DebugDesignPanel: Panel, WorkspaceBound {
 
         ImGui.TextUnformatted("Snapshot ID:")
         ImGui.SameLine()
-        ImGui.TextUnformatted(object.snapshotID.stringValue)
+        ImGui.TextUnformatted(object.versionID.stringValue)
 
         ImGui.TextUnformatted("Type:")
         ImGui.SameLine()
@@ -191,8 +191,8 @@ class DebugDesignPanel: Panel, WorkspaceBound {
         }
     }
 
-    private func makeLabel(for objectID: ObjectID, in plane: CompositeVersion) -> String {
-        guard let object = plane[objectID] else {
+    private func makeLabel(for objectID: ObjectID, in composite: CompositeVersion) -> String {
+        guard let object = composite[objectID] else {
             return "\(objectID) (not found)"
         }
         let name: String = object["name"] ?? ""

@@ -14,8 +14,8 @@ extension Workspace {
     func newDesign() {
         let design = Design(metamodel: StockFlowDomain.StockFlowMetamodel)
         // Create a new empty plane, so we can undo first action (can't undo to no-plane)
-        let plane = design.createPlane()
-        try! design.accept(plane) // We can force, because empty plane must be always valid.
+        let composite = design.createVersion()
+        try! design.accept(composite) // We can force, because empty plane must be always valid.
         let document = Document(design: design, url: nil, notation: notation)
         self.replaceDocument(document)
     }

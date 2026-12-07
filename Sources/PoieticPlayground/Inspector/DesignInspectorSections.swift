@@ -44,7 +44,7 @@ class DesignInfoInspectorSection: DesignInspectorSection {
     }
     
     func inspectDesign(_ document: Document) {
-        guard let plane = document.world.plane
+        guard let plane = document.world.version
         else { return }
         
         if let infoObject = plane.first(type: BasicDomain.Types.DesignInfo) {
@@ -131,7 +131,7 @@ class SimulationInspectorSection: DesignInspectorSection {
     }
     
     func inspectDesign(_ document: Document) {
-        guard let plane = document.world.plane
+        guard let plane = document.world.version
         else { return }
         
         if let infoObject = plane.first(type: StockFlowDomain.Types.Simulation) {

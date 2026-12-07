@@ -51,7 +51,7 @@ class DataTablePanel: Panel, WorkspaceBound {
 
     func draw() {
         guard let document,
-              let plane = document.world.plane
+              let composite = document.world.version
         else {
             ImGui.Begin("Data Table", &self.isVisible)
             ImGui.TextUnformatted("No data available.")
@@ -89,7 +89,7 @@ class DataTablePanel: Panel, WorkspaceBound {
         var objectNames: [ObjectID: String] = [:]
         
         for simObj in visibleObjects {
-            if let object = plane[simObj.objectID],
+            if let object = composite[simObj.objectID],
                let name: String = object["name"] {
                 objectNames[simObj.objectID] = name
             }

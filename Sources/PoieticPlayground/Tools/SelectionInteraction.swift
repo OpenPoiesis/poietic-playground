@@ -168,7 +168,7 @@ class SelectionInteraction: ToolInteraction {
     
     func previewSelectionMove(screenDelta: Vector2D) {
         guard let presentation = canvas.presentation,
-              let plane = document.world.plane
+              let plane = document.world.version
         else { return }
         let selection = document.selection
 

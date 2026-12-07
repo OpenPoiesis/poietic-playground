@@ -24,7 +24,7 @@ extension Document {
             return transaction
         }
         else {
-            let transaction = design.createPlane(deriving: world.plane)
+            let transaction = design.createVersion(deriving: world.version)
             self.transaction = transaction
             return transaction
         }
@@ -41,7 +41,7 @@ extension Document {
     }
     
     /// Accept transaction
-    func consumeAndAcceptTransaction() throws (PlaneValidationError) {
+    func consumeAndAcceptTransaction() throws (CompositeValidationError) {
         guard let transaction else { return }
         defer {
             if design.isPending(transaction) {

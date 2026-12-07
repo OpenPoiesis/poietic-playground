@@ -81,8 +81,8 @@ class GraphicalFunctionPanel: Panel, WorkspaceBound {
         let selection = document.selection
         guard selection.ids.count == 1,
               let objectID = selection.ids.first,
-              let plane = document.world.plane,
-              let object = plane[objectID],
+              let composite = document.world.version,
+              let object = composite[objectID],
               object.type.hasTrait(StockFlowDomain.Traits.GraphicalFunction)
         else {
             isActive = false

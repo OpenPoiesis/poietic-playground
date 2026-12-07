@@ -29,12 +29,12 @@ class Dashboard: Panel, WorkspaceBound {
     func onDesignPlaneChanged(_ document: Document) {
         // TODO: Reload all charts
         let world = document.world
-        guard let plane = document.world.plane else {
+        guard let composite = document.world.version else {
             return
         }
         
         chartViews.removeAll()
-        for chart in plane.filter(type: StockFlowDomain.Types.Chart) {
+        for chart in composite.filter(type: StockFlowDomain.Types.Chart) {
             guard let entity = world.entity(chart.objectID) else { continue }
             let view = ChartView(chart: entity)
             chartViews.append(view)

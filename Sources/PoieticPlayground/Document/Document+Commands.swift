@@ -54,11 +54,11 @@ extension Document {
     /// one or both endpoints are not in the list).
     ///
     func serialiseForTextExport(ids: [ObjectID]) -> String? {
-        guard let plane = design.currentPlane else { return nil }
-        let ids = plane.contained(ids)
+        guard let composite = design.currentVersion else { return nil }
+        let ids = composite.contained(ids)
         
         let extractor = DesignExtractor()
-        let extract = extractor.extractPruning(objects: ids, plane: plane)
+        let extract = extractor.extractPruning(objects: ids, composite: composite)
         let rawDesign = RawDesign(metamodelName: design.metamodel.name,
                                   metamodelVersion: design.metamodel.version,
                                   snapshots: extract)

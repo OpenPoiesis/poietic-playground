@@ -227,12 +227,12 @@ class ConnectInteraction: ToolInteraction {
     func canConnect(type: ObjectType) -> Bool
     {
         guard let checker,
-              let plane = document.world.plane,
+              let composite = document.world.version,
               let (originObjectID, targetObjectID) = representedObjectsOfIntent(),
               originObjectID != targetObjectID
         else { return false }
         
-        return checker.canConnect(type: type, from: originObjectID, to: targetObjectID, in: plane)
+        return checker.canConnect(type: type, from: originObjectID, to: targetObjectID, in: composite)
     }
     func createConnection(type: ObjectType, from originRuntimeID: RuntimeID, to targetRuntimeID: RuntimeID) {
         guard let (originObjectID, targetObjectID) = representedObjectsOfIntent()

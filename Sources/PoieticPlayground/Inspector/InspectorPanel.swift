@@ -9,7 +9,7 @@ import PoieticCore
 import CIimgui
 
 class SelectionOverview {
-    /// Number of objects from the selection actually contained in the current plane/world.
+    /// Number of objects from the selection actually contained in the current composite/world.
     var containedCount: Int
     /// Collection of distinct types of selected objects.
     var distinctTypes: [ObjectType]
@@ -35,16 +35,16 @@ class SelectionOverview {
         self.distinctValues = [:]
     }
 
-    func update(_ selection: Selection, plane: CompositeVersion) {
-        self.containedCount = plane.contained(selection).count
-        self.distinctTypes = plane.distinctTypes(selection)
-        self.sharedTraits = plane.sharedTraits(selection)
-        self.distinctNames = plane.distinctAttribute("name", ids: selection).compactMap { try? $0.stringValue() }
+    func update(_ selection: Selection, composite: CompositeVersion) {
+        self.containedCount = composite.contained(selection).count
+        self.distinctTypes = composite.distinctTypes(selection)
+        self.sharedTraits = composite.sharedTraits(selection)
+        self.distinctNames = composite.distinctAttribute("name", ids: selection).compactMap { try? $0.stringValue() }
         self.distinctValues = [:]
     }
     
-    func updateAttribute(_ attribute: String, selection: Selection, plane: CompositeVersion) {
-        let values = plane.distinctAttribute(attribute, ids: selection)
+    func updateAttribute(_ attribute: String, selection: Selection, composite: CompositeVersion) {
+        let values = composite.distinctAttribute(attribute, ids: selection)
         self.distinctValues[attribute] = Array(values)
     }
 }
@@ -156,9 +156,9 @@ class InspectorPanel: Panel, WorkspaceBound {
             activeSections.append(section)
         }
 
-        if let plane = document.world.plane {
+        if let composite = document.world.version {
             for attribute in attributes {
-                overview.updateAttribute(attribute, selection: selection, plane: plane)
+                overview.updateAttribute(attribute, selection: selection, composite: composite)
             }
         }
         
