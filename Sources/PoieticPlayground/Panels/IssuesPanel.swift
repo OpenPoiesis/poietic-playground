@@ -88,9 +88,9 @@ class IssuesPanel: Panel, WorkspaceBound {
         ImGui.End()
     }
     func drawIssues(_ issues: [ObjectID: [Issue]]) {
-        guard let plane = document?.world.version else { return }
+        guard let composite = document?.world.version else { return }
         for (objectID, objectIssues) in issues {
-            guard let object = plane[objectID] else { continue }
+            guard let object = composite[objectID] else { continue }
             drawObjectNode(object, issues: objectIssues)
         }
         

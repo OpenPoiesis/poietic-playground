@@ -44,10 +44,10 @@ class DesignInfoInspectorSection: DesignInspectorSection {
     }
     
     func inspectDesign(_ document: Document) {
-        guard let plane = document.world.version
+        guard let composite = document.world.version
         else { return }
         
-        if let infoObject = plane.first(type: BasicDomain.Types.DesignInfo) {
+        if let infoObject = composite.first(type: BasicDomain.Types.DesignInfo) {
             self.infoObjectID = infoObject.objectID
             self.titleBuffer.string = infoObject["title"] ?? ""
             self.authorBuffer.string = infoObject["author"] ?? ""
@@ -131,10 +131,10 @@ class SimulationInspectorSection: DesignInspectorSection {
     }
     
     func inspectDesign(_ document: Document) {
-        guard let plane = document.world.version
+        guard let composite = document.world.version
         else { return }
         
-        if let infoObject = plane.first(type: StockFlowDomain.Types.Simulation) {
+        if let infoObject = composite.first(type: StockFlowDomain.Types.Simulation) {
             self.infoObjectID = infoObject.objectID
             let settings = SimulationTimeSettings(fromObject: infoObject)
             self.startTime = settings.startTime
