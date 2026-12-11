@@ -48,7 +48,7 @@ struct InsertObjectsCommand: Command {
     func run(_ context: CommandContext) throws (CommandError) {
         let trans = context.document.createOrReuseTransaction()
 
-        let loader = DesignLoader(metamodel: trans.design.metamodel)
+        let loader = DesignLoader(metamodel: trans.transaction.design.metamodel)
         let ids: [PoieticCore.ObjectID]
 
         do {
