@@ -19,7 +19,7 @@ extension Document {
     ///   discard and others in the queue will get a new one. At this stage of development it is
     ///   unlikely to happen, but it is important to acknowledge it.
     ///
-    func createOrReuseTransaction() -> TransientPlane {
+    func createOrReuseTransaction() -> CompositeDraft {
         if let transaction {
             return transaction
         }

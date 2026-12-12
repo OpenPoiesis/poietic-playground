@@ -81,7 +81,7 @@ class Document {
         hadTransactionSinceSave
     }
     
-    var transaction: TransientPlane?
+    var transaction: CompositeDraft?
     var hasTransaction: Bool { transaction != nil }
 
     let world: World
