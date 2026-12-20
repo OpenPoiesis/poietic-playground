@@ -238,8 +238,8 @@ class ConnectInteraction: ToolInteraction {
         guard let (originObjectID, targetObjectID) = representedObjectsOfIntent()
         else { return }
         
-        let trans = document.createOrReuseTransaction()
-        trans.createEdge(type, origin: originObjectID, target: targetObjectID)
+        let draft = document.createOrReuseDraft()
+        draft.createEdge(type, origin: originObjectID, target: targetObjectID)
     }
 
     func removeDragConnector() {

@@ -19,10 +19,10 @@ struct DeleteObjectsCommand: Command {
     
     @MainActor
     func run(_ context: CommandContext) throws (CommandError) {
-        let trans = context.document.createOrReuseTransaction()
+        let draft = context.document.createOrReuseDraft()
         for objectID in ids {
-            guard trans.contains(objectID) else { continue }
-            trans.removeCascading(objectID)
+            guard draft.contains(objectID) else { continue }
+            draft.removeCascading(objectID)
         }
     }
 }
@@ -46,18 +46,18 @@ struct InsertObjectsCommand: Command {
     
     @MainActor
     func run(_ context: CommandContext) throws (CommandError) {
-        let trans = context.document.createOrReuseTransaction()
+        let draft = context.document.createOrReuseDraft()
 
-        let loader = DesignLoader(metamodel: trans.transaction.design.metamodel)
+        let loader = DesignLoader(metamodel: draft.transaction.design.metamodel)
         let ids: [PoieticCore.ObjectID]
 
         do {
             ids = try loader.load(rawDesign,
-                                  into: trans,
+                                  into: draft,
                                   identityStrategy: strategy)
         }
         catch {
-            context.document.discardTransaction()
+            context.document.discardDraft()
             throw CommandError("Failed to paste content", underlyingError: error)
         }
 

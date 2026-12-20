@@ -229,7 +229,7 @@ class Workspace {
         }
         
         do {
-            try document.consumeAndAcceptTransaction()
+            try document.commitDraft()
         }
         catch {
             // This is not user's fault and never should be.

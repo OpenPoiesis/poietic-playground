@@ -81,8 +81,9 @@ class Document {
         hadTransactionSinceSave
     }
     
-    var transaction: CompositeDraft?
-    var hasTransaction: Bool { transaction != nil }
+    var transaction: Transaction?
+    var draft: CompositeDraft?
+    var hasTransaction: Bool { draft != nil }
 
     let world: World
     
@@ -135,7 +136,7 @@ class Document {
         self.design = design
         self.designURL = url
         self.world = World(design: design)
-        self.transaction = nil
+        self.draft = nil
         
         self.selection = Selection()
         self.selectionOverview = SelectionOverview()

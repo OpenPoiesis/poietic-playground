@@ -28,13 +28,13 @@ extension Document {
             return
         }
         
-        let trans = self.createOrReuseTransaction()
+        let draft = self.createOrReuseDraft()
 
         for id in proposal.toRemove {
-            trans.removeCascading(id)
+            draft.removeCascading(id)
         }
         for edgeProposal in proposal.toAdd {
-            trans.createEdge(StockFlowDomain.Types.Parameter, origin: edgeProposal.origin, target: edgeProposal.target)
+            draft.createEdge(StockFlowDomain.Types.Parameter, origin: edgeProposal.origin, target: edgeProposal.target)
         }
 
         // TODO: Use the result when we convert this to a command
@@ -61,7 +61,7 @@ extension Document {
         let extract = extractor.extractPruning(objects: ids, composite: composite)
         let rawDesign = RawDesign(metamodelName: design.metamodel.name,
                                   metamodelVersion: design.metamodel.version,
-                                  snapshots: extract)
+                                  objects: extract)
         
         let writer = JSONDesignWriter()
         return writer.write(rawDesign)

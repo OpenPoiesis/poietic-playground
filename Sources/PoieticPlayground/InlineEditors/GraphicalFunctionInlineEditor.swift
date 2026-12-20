@@ -138,8 +138,8 @@ class GraphicalFunctionInlineEditor: InlineEditor {
 
     private func commitChanges() {
         guard let document, let editingObjectID else { return }
-        let trans = document.createOrReuseTransaction()
-        let mutable = trans.mutate(editingObjectID)
+        let draft = document.createOrReuseDraft()
+        let mutable = draft.mutate(editingObjectID)
 
         let sorted = curveView.sortedPoints()
         mutable["graphical_function_points"] = Variant(sorted)

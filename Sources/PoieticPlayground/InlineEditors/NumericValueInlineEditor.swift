@@ -130,10 +130,10 @@ class NumericValueInlineEditor: InlineEditor {
               let currentObjectID
         else { return }
         
-        let trans = document.createOrReuseTransaction()
-        guard trans.contains(currentObjectID) else { return }
+        let draft = document.createOrReuseDraft()
+        guard draft.contains(currentObjectID) else { return }
         
-        let object = trans.mutate(currentObjectID)
+        let object = draft.mutate(currentObjectID)
         
         object[attributeName] = Variant(self.value)
     }

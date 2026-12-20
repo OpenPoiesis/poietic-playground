@@ -54,10 +54,10 @@ class NameInspectorSection: InspectorSection {
     }
     
     func acceptChange(_ document: Document) {
-        let trans = document.createOrReuseTransaction()
+        let draft = document.createOrReuseDraft()
         for id in document.selection {
-            guard trans.contains(id) else { continue }
-            let mutable = trans.mutate(id)
+            guard draft.contains(id) else { continue }
+            let mutable = draft.mutate(id)
             mutable.setAttribute(value: Variant(nameBuffer.string), forKey: "name")
         }
     }

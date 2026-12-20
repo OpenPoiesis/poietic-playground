@@ -225,11 +225,11 @@ class SelectionInteraction: ToolInteraction {
     }
     
     func finalizeSelectionMove(_ selection: Selection, by designDelta: Vector2D) {
-        let trans = document.createOrReuseTransaction()
+        let draft = document.createOrReuseDraft()
 
         for id in selection {
-            guard trans.contains(id) else { continue }
-            let object = trans.mutate(id)
+            guard draft.contains(id) else { continue }
+            let object = draft.mutate(id)
             moveObject(object, by: designDelta)
         }
 

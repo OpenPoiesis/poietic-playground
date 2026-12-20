@@ -83,18 +83,18 @@ class DesignInfoInspectorSection: DesignInspectorSection {
     
     func textAttributeChanged(_ document: Document, attribute: String, value: String) {
         print("Design attribute changed: \(attribute) = '\(value)'")
-        let trans = document.createOrReuseTransaction()
+        let draft = document.createOrReuseDraft()
         let mutable: ObjectDraft
         
-        if let infoObjectID, let object = trans[infoObjectID] {
+        if let infoObjectID, let object = draft[infoObjectID] {
             if let currentValue: String = object[attribute], currentValue == value {
                 return // No change
             }
             
-            mutable = trans.mutate(infoObjectID)
+            mutable = draft.mutate(infoObjectID)
         }
         else {
-            mutable = trans.create(BasicDomain.Types.DesignInfo)
+            mutable = draft.create(BasicDomain.Types.DesignInfo)
             self.infoObjectID = mutable.objectID
             
         }
@@ -182,18 +182,18 @@ class SimulationInspectorSection: DesignInspectorSection {
     }
     
     func changeAttribute(_ document: Document, attribute: String, value: Double) {
-        let trans = document.createOrReuseTransaction()
+        let draft = document.createOrReuseDraft()
         let mutable: ObjectDraft
         
-        if let infoObjectID, let object = trans[infoObjectID] {
+        if let infoObjectID, let object = draft[infoObjectID] {
             if let currentValue: Double = object[attribute], currentValue == value {
                 return // No change
             }
             
-            mutable = trans.mutate(infoObjectID)
+            mutable = draft.mutate(infoObjectID)
         }
         else {
-            mutable = trans.create(StockFlowDomain.Types.Simulation)
+            mutable = draft.create(StockFlowDomain.Types.Simulation)
             self.infoObjectID = mutable.objectID
             
         }
@@ -201,18 +201,18 @@ class SimulationInspectorSection: DesignInspectorSection {
     }
     
     func changeAttribute(_ document: Document, attribute: String, value: Int) {
-        let trans = document.createOrReuseTransaction()
+        let draft = document.createOrReuseDraft()
         let mutable: ObjectDraft
         
-        if let infoObjectID, let object = trans[infoObjectID] {
+        if let infoObjectID, let object = draft[infoObjectID] {
             if let currentValue: Int = object[attribute], currentValue == value {
                 return // No change
             }
             
-            mutable = trans.mutate(infoObjectID)
+            mutable = draft.mutate(infoObjectID)
         }
         else {
-            mutable = trans.create(StockFlowDomain.Types.Simulation)
+            mutable = draft.create(StockFlowDomain.Types.Simulation)
             self.infoObjectID = mutable.objectID
             
         }
