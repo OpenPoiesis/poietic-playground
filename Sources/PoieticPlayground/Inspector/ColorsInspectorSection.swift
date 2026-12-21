@@ -96,7 +96,7 @@ class ColorInspectorSection: InspectorSection {
     }
     
     func acceptChange(_ document: Document) {
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         for id in document.selection {
             guard draft.contains(id) else { continue }
             let mutable = draft.mutate(id)
@@ -107,5 +107,6 @@ class ColorInspectorSection: InspectorSection {
                 mutable.removeAttribute(forKey: "color")
             }
         }
+        document.endDraft()
     }
 }

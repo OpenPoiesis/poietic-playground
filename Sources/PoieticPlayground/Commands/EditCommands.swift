@@ -19,11 +19,12 @@ struct DeleteObjectsCommand: Command {
     
     @MainActor
     func run(_ context: CommandContext) throws (CommandError) {
-        let draft = context.document.createOrReuseDraft()
+        let draft = context.document.beginDraft()
         for objectID in ids {
             guard draft.contains(objectID) else { continue }
             draft.removeCascading(objectID)
         }
+        context.document.endDraft()
     }
 }
 
@@ -46,7 +47,7 @@ struct InsertObjectsCommand: Command {
     
     @MainActor
     func run(_ context: CommandContext) throws (CommandError) {
-        let draft = context.document.createOrReuseDraft()
+        let draft = context.document.beginDraft()
 
         let loader = DesignLoader(metamodel: draft.transaction.design.metamodel)
         let ids: [PoieticCore.ObjectID]
@@ -61,6 +62,7 @@ struct InsertObjectsCommand: Command {
             throw CommandError("Failed to paste content", underlyingError: error)
         }
 
+        context.document.endDraft()
         // TODO: Decouple selection from insert (we need flag "recently inserted/updated/flagged" or something like that)
         context.document.changeSelection(.replaceAll(ids))
     }

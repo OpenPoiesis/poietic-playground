@@ -328,12 +328,13 @@ class GraphicalFunctionPanel: Panel, WorkspaceBound {
               let editingObjectID
         else { return }
         
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         let mutable = draft.mutate(editingObjectID)
 
         let sorted = curveView.sortedPoints()
         mutable["graphical_function_points"] = Variant(sorted)
         mutable["interpolation_method"] = Variant(interpolationMethodName(curveView.interpolation))
+        document.endDraft()
     }
 
     private func resetToOriginals() {

@@ -55,11 +55,12 @@ class FormulaInspectorSection: InspectorSection {
     }
     
     func acceptChange(_ document: Document) {
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         for id in document.selection {
             guard draft.contains(id) else { continue }
             let mutable = draft.mutate(id)
             mutable.setAttribute(value: Variant(formulaBuffer.string), forKey: "formula")
         }
+        document.endDraft()
     }
 }

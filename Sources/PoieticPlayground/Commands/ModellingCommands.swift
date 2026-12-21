@@ -24,7 +24,7 @@ struct CreateChartCommand: Command {
     
     func run(_ context: CommandContext) throws (CommandError) {
         let document = context.document
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         let chart = draft.createNode(StockFlowDomain.Types.Chart)
         
         if let chartName {
@@ -39,6 +39,7 @@ struct CreateChartCommand: Command {
                              origin: chart.objectID,
                              target: objectID)
         }
+        document.endDraft()
     }
 }
 
@@ -52,7 +53,7 @@ struct ResetMidpointsCommand: Command {
     
     @MainActor
     func run(_ context: CommandContext) throws (CommandError) {
-        let draft = context.document.createOrReuseDraft()
+        let draft = context.document.beginDraft()
         for objectID in ids {
             guard let object = draft[objectID],
                   let midpoints: [Point] = object["midpoints"],
@@ -62,6 +63,7 @@ struct ResetMidpointsCommand: Command {
             let empty: Variant = .array(VariantArray(type:.point))
             mutable.setAttribute(value: empty, forKey: "midpoints")
         }
+        context.document.endDraft()
     }
 }
 

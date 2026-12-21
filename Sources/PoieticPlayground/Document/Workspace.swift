@@ -210,8 +210,7 @@ class Workspace {
     ///
     /// 1. Runs commands in the document queue (``Document/commandQueue``).
     ///    See ``executeWithReporting(_:document:canvas:)``.
-    /// 2. Tries to accept the transaction ``Document/consumeAndAcceptTransaction()``
-    /// 3. Updates the document ``Document/update(_:)`` which does the following:
+    /// 2. Updates the document ``Document/update(_:)`` which does the following:
     ///     - changes world plane if needed, and then simulate
     ///     - runs `DocumentUpdateSchedule`.
     ///     - runs `InteractivePreviewSchedule` if interactive preview is active.
@@ -226,20 +225,9 @@ class Workspace {
             executeWithReporting(invocation.command,
                                  document: document,
                                  canvas: invocation.canvas)
+            precondition(document.draft == nil)
         }
         
-        do {
-            try document.commitDraft()
-        }
-        catch {
-            // This is not user's fault and never should be.
-            // The application failed to make sure structural integrity is assured
-            environment.report(title: "Plane validation error (report to developers)",
-                               message: String(describing: error),
-                               style: .error)
-            return
-        }
-
         do {
             try document.update(timeDelta)
         }
@@ -250,6 +238,10 @@ class Workspace {
     }
 
     func replaceDocument(_ newDocument: Document) {
+        if let currentDocument {
+            precondition(currentDocument.draft == nil)
+        }
+
         toolManager.deactivate()
         
         for object in bound {
@@ -257,7 +249,6 @@ class Workspace {
         }
         // modals.removeAll(scope: .document)
         // flows.discardAll()
-        // old.flushOpenTransaction()
         currentDocument?.removeAllObservers()
         currentDocument = newDocument
         for object in bound {

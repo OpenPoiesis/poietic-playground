@@ -28,7 +28,7 @@ extension Document {
             return
         }
         
-        let draft = self.createOrReuseDraft()
+        let draft = self.beginDraft()
 
         for id in proposal.toRemove {
             draft.removeCascading(id)
@@ -37,11 +37,13 @@ extension Document {
             draft.createEdge(StockFlowDomain.Types.Parameter, origin: edgeProposal.origin, target: edgeProposal.target)
         }
 
+        endDraft()
         // TODO: Use the result when we convert this to a command
         // let result = CommandResult(details: ["removed": Variant(proposal.toRemove.count), "created": Variant(proposal.toAdd.count)])
     }
     
     func save(to url: URL) throws (DesignStoreError) {
+        precondition(draft == nil)
         let store = DesignStore(url: url)
         try store.save(design: design)
         self.designURL = url

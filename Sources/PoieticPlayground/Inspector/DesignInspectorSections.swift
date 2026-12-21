@@ -83,11 +83,12 @@ class DesignInfoInspectorSection: DesignInspectorSection {
     
     func textAttributeChanged(_ document: Document, attribute: String, value: String) {
         print("Design attribute changed: \(attribute) = '\(value)'")
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         let mutable: ObjectDraft
         
         if let infoObjectID, let object = draft[infoObjectID] {
             if let currentValue: String = object[attribute], currentValue == value {
+                document.discardDraft()
                 return // No change
             }
             
@@ -99,6 +100,7 @@ class DesignInfoInspectorSection: DesignInspectorSection {
             
         }
         mutable.setAttribute(value: Variant(value), forKey: attribute)
+        document.endDraft()
     }
 }
 
@@ -182,11 +184,12 @@ class SimulationInspectorSection: DesignInspectorSection {
     }
     
     func changeAttribute(_ document: Document, attribute: String, value: Double) {
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         let mutable: ObjectDraft
         
         if let infoObjectID, let object = draft[infoObjectID] {
             if let currentValue: Double = object[attribute], currentValue == value {
+                document.discardDraft()
                 return // No change
             }
             
@@ -198,15 +201,19 @@ class SimulationInspectorSection: DesignInspectorSection {
             
         }
         mutable.setAttribute(value: Variant(value), forKey: attribute)
+        document.endDraft()
     }
     
     func changeAttribute(_ document: Document, attribute: String, value: Int) {
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         let mutable: ObjectDraft
         
         if let infoObjectID, let object = draft[infoObjectID] {
-            if let currentValue: Int = object[attribute], currentValue == value {
-                return // No change
+            if let currentValue: Int = object[attribute],
+               currentValue == value
+            {
+                document.discardDraft()
+                return
             }
             
             mutable = draft.mutate(infoObjectID)
@@ -217,6 +224,7 @@ class SimulationInspectorSection: DesignInspectorSection {
             
         }
         mutable.setAttribute(value: Variant(value), forKey: attribute)
+        document.endDraft()
     }
 
 }

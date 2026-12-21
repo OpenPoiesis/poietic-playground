@@ -190,20 +190,30 @@ class MidpointGripInteraction: ToolInteraction {
         guard let objectID = target.objectID
         else { return }
         
-        let draft = document.createOrReuseDraft()
-        guard draft.contains(objectID) else { return }
+        let draft = document.beginDraft()
+        guard draft.contains(objectID) else {
+            document.discardDraft()
+            return
+        }
         
         let object = draft.mutate(objectID)
-        guard object.type.hasTrait(DiagramDomain.Traits.DiagramConnector) else { return }
+        guard object.type.hasTrait(DiagramDomain.Traits.DiagramConnector) else {
+            document.endDraft()
+            return
+        }
         
         if var midpoints: [Point] = object["midpoints"] {
-            guard index < midpoints.count else { return }
+            guard index < midpoints.count else {
+                document.discardDraft()
+                return
+            }
             midpoints[index] = finalPosition
             object["midpoints"] = Variant(midpoints)
         }
         else {
             object["midpoints"] = Variant([finalPosition])
         }
+        document.endDraft()
 
     }
 }

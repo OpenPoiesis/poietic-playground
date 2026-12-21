@@ -7,6 +7,7 @@
 
 import CIimgui
 import Foundation
+import PoieticCore
 import Diagramming // #TODO: Remove this once we unite Vector2D + Point
 
 extension Application {
@@ -100,18 +101,29 @@ extension Application {
     }
     
     func update(_ timeDelta: Double) {
+        if let document = workspace?.currentDocument {
+            let errors = document.consumeTransactionErrors()
+            reportTransactionErrors(errors)
+        }
         updateDialogs()
         decisionManager.update()
-
        
         workspace?.update(timeDelta)
 
         for panel in panels {
             panel.update(timeDelta)
         }
-        
     }
-    
+
+    func reportTransactionErrors(_ errors: [CompositeValidationError]) {
+        for error in errors {
+            // CompositeValidationError is not user's fault and never should be.
+            // The application failed to make sure structural integrity is assured
+            self.report(title: "Document transaction error (report to developers)",
+                               message: String(describing: error),
+                               style: .error)
+        }
+    }
     
     func draw() {
         mainMenu()

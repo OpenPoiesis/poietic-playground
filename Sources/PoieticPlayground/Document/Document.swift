@@ -83,6 +83,8 @@ class Document {
     
     var transaction: Transaction?
     var draft: CompositeDraft?
+    var transactionErrors: [CompositeValidationError]
+    
     var hasTransaction: Bool { draft != nil }
 
     let world: World
@@ -136,8 +138,11 @@ class Document {
         self.design = design
         self.designURL = url
         self.world = World(design: design)
+
         self.draft = nil
-        
+        self.transaction = nil
+        self.transactionErrors = []
+
         self.selection = Selection()
         self.selectionOverview = SelectionOverview()
         self.commandQueue = []
@@ -148,6 +153,7 @@ class Document {
         
         // TODO: Validate necessity of this (moved here during refactoring)
         self.needsWorldPlaneUpdate = true
+        
         
         setupWorld(notation: notation)
     }

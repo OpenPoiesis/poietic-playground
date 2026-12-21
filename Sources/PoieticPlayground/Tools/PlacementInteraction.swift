@@ -139,7 +139,7 @@ class PlacementInteraction: ToolInteraction {
     }
     
     func placeObject(type: ObjectType, at position: Vector2D) -> ObjectID? {
-        let draft = document.createOrReuseDraft()
+        let draft = document.beginDraft()
         
         let count = draft.filter(type: type).count
         // TODO: Have a better auto-naming mechanism. Right now the new name might collide, which is somewhat fine - users will get node error (indicated), but easy to spot and fix.
@@ -148,6 +148,9 @@ class PlacementInteraction: ToolInteraction {
         let node = draft.createNode(type)
         node.position = position
         node["name"] = Variant(name)
+        
+        document.endDraft()
+        
         return node.objectID
     }
 

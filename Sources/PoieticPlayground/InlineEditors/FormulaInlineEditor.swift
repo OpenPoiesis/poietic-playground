@@ -115,11 +115,15 @@ class FormulaInlineEditor: InlineEditor {
               let currentObjectID
         else { return }
         
-        let draft = document.createOrReuseDraft()
-        guard draft.contains(currentObjectID) else { return }
+        let draft = document.beginDraft()
+        guard draft.contains(currentObjectID) else {
+            document.discardDraft()
+            return
+        }
         
         let object = draft.mutate(currentObjectID)
         
         object["formula"] = Variant(formulaBuffer.string)
+        document.endDraft()
     }
 }
